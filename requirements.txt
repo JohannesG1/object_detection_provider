@@ -1,0 +1,11 @@
+fastapi
+transformers
+uvicorn
+pillow
+timm
+torch
+huggingface_hub
+python-multipart
+psutil
+fastapi-versioning
+redis
