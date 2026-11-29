@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title description">
+  <title id="title">Object detection as a local REST service</title>
+  <desc id="description">A client sends a JPEG image together with the wanted labels and a minimum score. The service discovers object-detection models on the Hugging Face Hub and filters them to DETR and YOLOS. Models are preloaded at startup and kept in a shared Redis cache, with a fallback to downloading. DETR or YOLOS runs locally with PyTorch and returns boxes, labels and scores. Python keeps only the wanted labels above the threshold and can draw an annotated image. The versioned JSON API returns the detections together with links and actions that tell the caller which calls come next.</desc>
+  <defs>
+    <marker id="wire-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#516471"/></marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #192f3d; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .scope { font-size: 16px; fill: #455d69; }
+      .label, .ai-label, .out-label { font-weight: 700; font-size: 12.5px; letter-spacing: .3px; }
+      .label { fill: #4a5c6b; } .ai-label { fill: #086159; } .out-label { fill: #beebe1; }
+      .step { font-size: 18px; font-weight: 650; }
+      .quote { font-size: 18px; font-weight: 600; }
+      .note { font-size: 14px; fill: #435c69; }
+      .white { font-size: 19px; font-weight: 600; fill: #fff; }
+      .light { font-size: 15px; fill: #e1efef; }
+      .num { font-size: 13px; font-weight: 700; fill: #fff; }
+      .canvas { fill: #fafbfc; } .human { fill: #fff; stroke: #aebdc5; stroke-width: 1.3; }
+      .ai { fill: #e9f5f2; stroke: #77a49b; stroke-width: 1.4; }
+      .rule { fill: #edf1f5; stroke: #92a4af; stroke-width: 1.4; } .out { fill: #203e47; }
+      .dot-ai { fill: #086159; } .dot-rule { fill: #4a5c6b; }
+      .wire { fill: none; stroke: #516471; stroke-linejoin: round; stroke-width: 2.2; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="500" rx="14" class="canvas"/>
+  <text x="30" y="46" class="heading">Object detection as a local REST service</text>
+  <text x="30" y="74" class="scope">Bachelor's thesis project  ·  FastAPI  ·  Hugging Face DETR / YOLOS  ·  Redis  ·  Docker</text>
+
+  <g id="input">
+    <rect x="30" y="94" width="900" height="54" rx="10" class="human"/>
+    <text x="48" y="126" class="label">CLIENT</text>
+    <text x="140" y="128" class="quote">JPEG image  +  wanted labels  +  minimum score</text>
+  </g>
+  <path d="M135 148 V175" class="wire" marker-end="url(#wire-head)"/>
+
+  <g id="discover">
+    <rect x="30" y="178" width="210" height="160" rx="10" class="rule"/>
+    <circle cx="55" cy="204" r="12" class="dot-rule"/><text x="55" y="209" class="num" text-anchor="middle">1</text>
+    <text x="75" y="209" class="label">PYTHON  /  DISCOVER</text>
+    <text x="46" y="244" class="step">Which models?</text>
+    <text x="46" y="272" class="note">queries the Hugging Face</text>
+    <text x="46" y="294" class="note">Hub, keeps DETR / YOLOS,</text>
+    <text x="46" y="316" class="note">reports cache status</text>
+  </g>
+  <path d="M240 258 H257" class="wire" marker-end="url(#wire-head)"/>
+
+  <g id="load">
+    <rect x="260" y="178" width="210" height="160" rx="10" class="rule"/>
+    <circle cx="285" cy="204" r="12" class="dot-rule"/><text x="285" y="209" class="num" text-anchor="middle">2</text>
+    <text x="305" y="209" class="label">PYTHON  /  WARM UP</text>
+    <text x="276" y="244" class="step">Models ready</text>
+    <text x="276" y="272" class="note">preloaded at startup,</text>
+    <text x="276" y="294" class="note">shared Redis model cache,</text>
+    <text x="276" y="316" class="note">works without Redis too</text>
+  </g>
+  <path d="M470 258 H487" class="wire" marker-end="url(#wire-head)"/>
+
+  <g id="detect">
+    <rect x="490" y="178" width="210" height="160" rx="10" class="ai"/>
+    <circle cx="515" cy="204" r="12" class="dot-ai"/><text x="515" y="209" class="num" text-anchor="middle">3</text>
+    <text x="535" y="209" class="ai-label">AI  /  DETECT</text>
+    <text x="506" y="244" class="step">Run inference</text>
+    <text x="506" y="272" class="note">DETR or YOLOS with</text>
+    <text x="506" y="294" class="note">PyTorch, fully local</text>
+    <text x="506" y="316" class="note">→ boxes, labels, scores</text>
+  </g>
+  <path d="M700 258 H717" class="wire" marker-end="url(#wire-head)"/>
+
+  <g id="decide">
+    <rect x="720" y="178" width="210" height="160" rx="10" class="rule"/>
+    <circle cx="745" cy="204" r="12" class="dot-rule"/><text x="745" y="209" class="num" text-anchor="middle">4</text>
+    <text x="765" y="209" class="label">PYTHON  /  DECIDE</text>
+    <text x="736" y="244" class="step">Filter result</text>
+    <text x="736" y="272" class="note">wanted labels only,</text>
+    <text x="736" y="294" class="note">score ≥ threshold,</text>
+    <text x="736" y="316" class="note">optional annotated image</text>
+  </g>
+  <path d="M825 338 V375" class="wire" marker-end="url(#wire-head)"/>
+
+  <g id="output">
+    <rect x="30" y="378" width="900" height="64" rx="10" class="out"/>
+    <text x="48" y="403" class="out-label">VERSIONED JSON API  /  v1.0</text>
+    <text x="48" y="428" class="white">Detections + links and actions</text>
+    <text x="340" y="428" class="light">the response tells the caller which calls come next</text>
+  </g>
+  <text x="30" y="474" class="note">Preloaded models also include table detection (microsoft/table-transformer-detection) for document layouts.</text>
+</svg>
